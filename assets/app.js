@@ -45,6 +45,7 @@
   const spUpdate = () => {
     const h = document.documentElement.scrollHeight - innerHeight;
     sp.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
+    if (scrollY < innerHeight * 0.5) links.forEach(a => a.setAttribute('aria-current', 'false'));
     spTick = false;
   };
   on(window, 'scroll', () => { if (!spTick) { spTick = true; requestAnimationFrame(spUpdate); } }, { passive: true });
