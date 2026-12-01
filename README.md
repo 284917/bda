@@ -36,7 +36,7 @@ python3 -m http.server 8000
 
 ## Деплой
 
-**Docker-хостинг (RelaxDev и аналоги):** подключить репозиторий, ветка `main`. Платформа соберёт `Dockerfile`, сайт слушает порт `80`.
+**Docker-хостинг (RelaxDev и аналоги):** подключить репозиторий, ветка `main`. Платформа соберёт `Dockerfile`, сайт слушает порт `8080`.
 
 **Vercel:** Add New → Project → импортировать репозиторий → Framework Preset: Other, Build Command пусто, Output Directory `.` → Deploy.
 
