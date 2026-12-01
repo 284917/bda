@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Страница не найдена · Кейс 3</title>
+  <title>Страница не найдена</title>
   <meta name="robots" content="noindex">
+  <script>try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/manrope-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts.css">
@@ -15,7 +16,7 @@
     <div class="big-num accent">404</div>
     <h1 class="heading-3" style="margin-top:16px">Этого участка нет на схеме</h1>
     <p class="body-3 muted" style="margin-top:16px">Страница не найдена. Возможно, ссылка устарела или в адресе опечатка.</p>
-    <a class="btn btn-primary btn-lg button-md" href="/" style="margin-top:32px">Вернуться к решению</a>
+    <a class="btn btn-primary btn-lg button-md" href="/" style="margin-top:32px">Вернуться на главную</a>
   </div>
 </main>
 </body>
