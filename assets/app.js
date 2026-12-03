@@ -40,11 +40,8 @@
     if (e.isIntersecting) links.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id)));
   }), { rootMargin: '-45% 0px -50% 0px' });
   links.forEach(a => { const s = $(a.getAttribute('href')); if (s) secObs.observe(s); });
-  const sp = $('#sp');
   let spTick = false;
   const spUpdate = () => {
-    const h = document.documentElement.scrollHeight - innerHeight;
-    sp.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
     if (scrollY < innerHeight * 0.5) links.forEach(a => a.setAttribute('aria-current', 'false'));
     spTick = false;
   };
@@ -324,12 +321,12 @@
     $('#sr').textContent = rest >= 0 ? rest + ' дн.' : 'просрочка ' + (-rest) + ' дн.';
     $('#sr').style.color = rest < 0 ? 'var(--bad)' : 'var(--text)';
     const v = $('#sv');
-    if (end > DEAD) { v.className = 'verdict-big body-4 bad'; v.innerHTML = `<i class="ph ph-x-circle"></i>Контракт не исполнится к 31.10.2027: окончание ${dstr(end)}. Заключите его раньше.`; }
-    else if (we - ws < 45) { v.className = 'verdict-big body-4 bad'; v.innerHTML = `<i class="ph ph-hourglass-low"></i>ПСД съедает срок: на сами работы остаётся ${we - ws} дн. из 120.`; }
-    else if (warm + cool < 30) { v.className = 'verdict-big body-4 bad'; v.innerHTML = '<i class="ph ph-snowflake"></i>Окна для горячей укладки почти нет: работы уходят в холодный сезон.'; }
-    else if (warm < 30) { v.className = 'verdict-big body-4 warn'; v.innerHTML = `<i class="ph ph-thermometer-cold"></i>Тёплых дней для работ — ${warm}: укладка в сентябре–октябре только при +10 °C.`; }
-    else if (pm === 'a') { v.className = 'verdict-big body-4 warn'; v.innerHTML = `<i class="ph ph-warning"></i>Укладка возможна, но на работы остаётся ${we - ws} дн. вместо ${120 - ACC}, а объём неизвестен до конца ПСД.`; }
-    else { v.className = 'verdict-big body-4 ok'; v.innerHTML = `<i class="ph ph-check-circle"></i>Укладывается: тёплых дней для работ — ${warm}, окончание ${dstr(end)}.`; }
+    if (end > DEAD) { v.className = 'verdict-big body-4 bad'; v.innerHTML = `Контракт не исполнится к 31.10.2027: окончание ${dstr(end)}. Заключите его раньше.`; }
+    else if (we - ws < 45) { v.className = 'verdict-big body-4 bad'; v.innerHTML = `ПСД съедает срок: на сами работы остаётся ${we - ws} дн. из 120.`; }
+    else if (warm + cool < 30) { v.className = 'verdict-big body-4 bad'; v.innerHTML = 'Окна для горячей укладки почти нет: работы уходят в холодный сезон.'; }
+    else if (warm < 30) { v.className = 'verdict-big body-4 warn'; v.innerHTML = `Тёплых дней для работ — ${warm}: укладка в сентябре–октябре только при +10 °C.`; }
+    else if (pm === 'a') { v.className = 'verdict-big body-4 warn'; v.innerHTML = `Укладка возможна, но на работы остаётся ${we - ws} дн. вместо ${120 - ACC}, а объём неизвестен до конца ПСД.`; }
+    else { v.className = 'verdict-big body-4 ok'; v.innerHTML = `Укладывается: тёплых дней для работ — ${warm}, окончание ${dstr(end)}.`; }
   };
   on(cd, 'input', plan); on(psd, 'input', plan);
   pmb.forEach(b => on(b, 'click', () => { press(pmb, b); pm = b.dataset.pm; plan(); }));
@@ -357,9 +354,9 @@
     $('#exv').textContent = fmt(e, 2) + ' млн ₽';
     const b = $('#exbar'); b.style.width = Math.min(100, pct / 20 * 100) + '%'; b.style.background = pct > 10 ? 'var(--bad)' : 'var(--ok)';
     const v = $('#exverdict');
-    if (e === 0) { v.className = 'verdict-big body-4 ok'; v.innerHTML = '<i class="ph ph-check-circle"></i>Допработ нет, контракт исполняется по смете.'; }
-    else if (pct <= 10) { v.className = 'verdict-big body-4 ok'; v.innerHTML = `<i class="ph ph-check-circle"></i>${fmt(pct, 1)} % от цены: допсоглашение возможно при наличии лимитов. Новая цена ${fmt(p + e, 2)} млн ₽.`; }
-    else { v.className = 'verdict-big body-4 bad'; v.innerHTML = `<i class="ph ph-x-circle"></i>${fmt(pct, 1)} % больше 10 %: нужна новая закупка. Без неё работы не выполняются.`; }
+    if (e === 0) { v.className = 'verdict-big body-4 ok'; v.innerHTML = 'Допработ нет, контракт исполняется по смете.'; }
+    else if (pct <= 10) { v.className = 'verdict-big body-4 ok'; v.innerHTML = `${fmt(pct, 1)} % от цены: допсоглашение возможно при наличии лимитов. Новая цена ${fmt(p + e, 2)} млн ₽.`; }
+    else { v.className = 'verdict-big body-4 bad'; v.innerHTML = `${fmt(pct, 1)} % больше 10 %: нужна новая закупка. Без неё работы не выполняются.`; }
   };
   on(cp, 'input', a95); on(ex, 'input', a95); a95();
 
@@ -376,8 +373,8 @@
     sts.forEach((s, j) => { s.classList.toggle('on', j === i); s.classList.toggle('done', j < i); s.setAttribute('aria-current', String(j === i)); });
     const [t, d, ic] = steps[i];
     sd.style.animation = 'none'; void sd.offsetWidth; sd.style.animation = '';
-    sd.innerHTML = `<div style="display:flex;gap:16px;align-items:flex-start"><div class="icon" style="margin:0;flex:none"><i class="ph ${ic}"></i></div><div><div class="title-2">${t}</div><p class="body-6 muted" style="margin-top:4px">${d}</p>
-      ${i < steps.length - 1 ? '<button class="btn btn-ghost button-sm" type="button" id="st-next" style="margin-top:12px">Следующий шаг<i class="ph ph-arrow-right"></i></button>' : '<button class="btn btn-ghost button-sm" type="button" id="st-next" style="margin-top:12px"><i class="ph ph-arrow-counter-clockwise"></i>Сначала</button>'}</div></div>`;
+    sd.innerHTML = `<div style="display:flex;gap:16px;align-items:flex-start"><div><div class="title-2">${t}</div><p class="body-6 muted" style="margin-top:4px">${d}</p>
+      ${i < steps.length - 1 ? '<button class="btn btn-ghost button-sm" type="button" id="st-next" style="margin-top:12px">Следующий шаг</button>' : '<button class="btn btn-ghost button-sm" type="button" id="st-next" style="margin-top:12px">Сначала</button>'}</div></div>`;
     on($('#st-next'), 'click', () => setStep(i < steps.length - 1 ? i + 1 : 0));
   };
   sts.forEach((s, i) => on(s, 'click', () => setStep(i)));
@@ -491,8 +488,8 @@
       const lmax = total > 0 ? Math.min(3.2, (+nmL.value) * LIMIT / total) : 3.2;
       $('#nm-max').textContent = (dirty.size ? '≈ ' : '') + fmt(lmax, 2) + ' км';
       const v = $('#nm-verdict');
-      if (total <= LIMIT) { v.className = 'verdict-big ok body-4'; v.innerHTML = `<i class="ph ph-check-circle"></i>В лимите: запас ${mln(gap, 1)}. НМЦК = утверждённая смета.`; }
-      else { v.className = 'verdict-big bad body-4'; v.innerHTML = `<i class="ph ph-x-circle"></i>Выше лимита на ${mln(-gap, 1)}: сократите участок до ${fmt(lmax, 2)} км или уточните расценки.`; }
+      if (total <= LIMIT) { v.className = 'verdict-big ok body-4'; v.innerHTML = `В лимите: запас ${mln(gap, 1)}. НМЦК = утверждённая смета.`; }
+      else { v.className = 'verdict-big bad body-4'; v.innerHTML = `Выше лимита на ${mln(-gap, 1)}: сократите участок до ${fmt(lmax, 2)} км или уточните расценки.`; }
       // structure
       const svg = $('#nm-struct');
       let x = 0;
@@ -514,9 +511,9 @@
       $('#nm-war').textContent = rub(total * 0.1);
       $('#nm-exp').textContent = total > 5e6 ? rub(total * 0.2) : 'не требуется';
       const dv = $('#nm-dump');
-      if (!dump) { dv.className = 'verdict-big ok body-4'; dv.innerHTML = '<i class="ph ph-shield-check"></i>Снижение меньше 25 %: антидемпинговые меры ст. 37 не применяются.'; }
-      else if (total > 15e6) { dv.className = 'verdict-big bad body-4'; dv.innerHTML = `<i class="ph ph-warning"></i>Снижение ${nmD.value} % при НМЦК больше 15 млн ₽: обеспечение исполнения ×1,5 = ${rub(perf)} (ч. 1 ст. 37).`; }
-      else { dv.className = 'verdict-big warn body-4'; dv.innerHTML = `<i class="ph ph-warning"></i>Снижение ${nmD.value} %: обеспечение ×1,5 или подтверждение добросовестности (ч. 2 ст. 37).`; }
+      if (!dump) { dv.className = 'verdict-big ok body-4'; dv.innerHTML = 'Снижение меньше 25 %: антидемпинговые меры ст. 37 не применяются.'; }
+      else if (total > 15e6) { dv.className = 'verdict-big bad body-4'; dv.innerHTML = `Снижение ${nmD.value} % при НМЦК больше 15 млн ₽: обеспечение исполнения ×1,5 = ${rub(perf)} (ч. 1 ст. 37).`; }
+      else { dv.className = 'verdict-big warn body-4'; dv.innerHTML = `Снижение ${nmD.value} %: обеспечение ×1,5 или подтверждение добросовестности (ч. 2 ст. 37).`; }
       window.__nm = { L: +nmL.value, W };
     };
     qIn.forEach((el, i) => on(el, 'input', () => { dirty.add(i); nmCalc(); }));
@@ -662,10 +659,10 @@
         b.classList.toggle('win', sum > 0 && Math.abs(sc[j] - mx) < 1e-9);
       });
       const v = $('#var-win');
-      if (!sum) { v.className = 'verdict-big warn body-4'; v.innerHTML = '<i class="ph ph-warning"></i>Задайте важность хотя бы одному критерию.'; return; }
+      if (!sum) { v.className = 'verdict-big warn body-4'; v.innerHTML = 'Задайте важность хотя бы одному критерию.'; return; }
       const wins = [0, 1, 2].filter(j => Math.abs(sc[j] - mx) < 1e-9).map(j => VAR_N[j].split('.')[0]);
       v.className = 'verdict-big ok body-4';
-      v.innerHTML = wins.length > 1 ? `<i class="ph ph-scales"></i>Варианты ${wins.join(' и ')} равны: ${fmt(mx, 2)} из 5.` : `<i class="ph ph-trophy"></i>Лучший: ${VAR_N[sc.indexOf(mx)]} — ${fmt(mx, 2)} из 5.`;
+      v.innerHTML = wins.length > 1 ? `Варианты ${wins.join(' и ')} равны: ${fmt(mx, 2)} из 5.` : `Лучший: ${VAR_N[sc.indexOf(mx)]} — ${fmt(mx, 2)} из 5.`;
     };
     ws_.forEach(e => { fill(e); on(e, 'input', () => { fill(e); varCalc(); }); });
     on($('#var-reset'), 'click', () => { ws_.forEach((e, i) => { e.value = VAR_C[i][1]; fill(e); }); varCalc(); });
@@ -705,10 +702,10 @@
       ch.setAttribute('viewBox', `0 0 ${VW} 230`);
       ch.innerHTML = g;
       const v = $('#pn-verdict');
-      if (d === 0) { v.className = 'verdict-big ok body-4'; v.innerHTML = '<i class="ph ph-check-circle"></i>Просрочки нет — пени не начисляются.'; }
+      if (d === 0) { v.className = 'verdict-big ok body-4'; v.innerHTML = 'Просрочки нет — пени не начисляются.'; }
       else {
         v.className = 'verdict-big ' + (sum >= fine ? 'bad' : 'warn') + ' body-4';
-        v.innerHTML = `<i class="ph ph-clock-countdown"></i>За ${d} дн. пени — ${rub(sum)}, это ${fmt(fine ? sum / fine * 100 : 0, 0)} % штрафа.${isFinite(cross) ? ` Пени сравняются со штрафом через ${cross} дн.` : ''} Общая неустойка не может превышать цену контракта.`;
+        v.innerHTML = `За ${d} дн. пени — ${rub(sum)}, это ${fmt(fine ? sum / fine * 100 : 0, 0)} % штрафа.${isFinite(cross) ? ` Пени сравняются со штрафом через ${cross} дн.` : ''} Общая неустойка не может превышать цену контракта.`;
       }
     };
     [pnP, pnE, pnD].forEach(el => on(el, 'input', pnCalc));

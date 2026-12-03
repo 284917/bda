@@ -16,14 +16,13 @@
   <link rel="preload" href="assets/fonts/manrope-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/phosphor.css">
-  <link rel="stylesheet" href="assets/styles.css?v=ai3">
+  <link rel="stylesheet" href="assets/styles.css?v=ai4">
 </head>
 <body>
 <a class="skip button-sm" href="#main">Перейти к содержанию</a>
-<div class="scroll-progress" aria-hidden="true"><b id="sp"></b></div>
 
 <nav class="nav" aria-label="Основная навигация">
-  <a class="brand title-4" href="#top"><span class="brand-mark"><i class="ph ph-road-horizon"></i></span>Ремонт дороги</a>
+  <a class="brand title-4" href="#top">Ремонт дороги</a>
   <ul class="nav-links body-5">
     <li><a href="#data">Данные</a></li>
     <li><a href="#scope">Объём</a></li>
@@ -47,23 +46,16 @@
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <span class="chip caption-4 muted"><i class="ph ph-seal-check accent"></i>44-ФЗ · текущий ремонт · сезон 2027</span>
-      <h1 class="heading-1" style="margin-top:24px">Ремонт 3,2&nbsp;км дороги<br>без цены из воздуха</h1>
+      <h1 class="heading-1">Ремонт 3,2&nbsp;км дороги <br>без цены из воздуха</h1>
       <p class="sub body-3">Закупка на 18 млн ₽ шаг за шагом: измеримое техническое задание вместо «под ключ», честное обоснование НМЦК, реальный график на сезон и условия контракта по действующим нормам. Все расчёты можно покрутить.</p>
       <div class="ctas">
-        <a class="btn btn-primary btn-lg button-md" href="#price"><i class="ph ph-calculator"></i>Открыть калькуляторы</a>
+        <a class="btn btn-primary btn-lg button-md" href="#price">Открыть калькуляторы</a>
         <a class="btn btn-ghost btn-lg button-md" href="#data">Начать с исходных данных</a>
-      </div>
-      <div class="proof">
-        <span class="chip caption-4"><i class="ph ph-database accent"></i>4 контракта ЕИС для сравнения</span>
-        <span class="chip caption-4"><i class="ph ph-eye-slash accent"></i>9 ловушек в данных</span>
-        <span class="chip caption-4"><i class="ph ph-sliders-horizontal accent"></i>8 интерактивных расчётов</span>
       </div>
     </div>
     <div class="card hero-card vid-card rv" aria-label="Ключевые параметры">
       <div style="position:relative">
         <video id="hero-video" src="assets/media/repair.mp4" poster="assets/media/repair-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Анимация этапов ремонта покрытия"></video>
-        <span class="live caption-4">Технология ремонта</span>
       </div>
       <div class="kpis">
         <div class="kpi"><span class="caption-4 dim">Лимит</span><span class="v heading-6 mono"><span class="count" data-to="18" data-d="1">18,0</span> млн ₽</span></div>
@@ -97,9 +89,9 @@
       <h3 class="heading-4">Что лежит в скрытом слое</h3>
       <p class="body-3 muted" style="margin-top:12px">Объёмы работ, поставка медицинских изделий, несколько редакций срока, старый нацпроект и отменённый приказ существуют только в текстовом слое PDF — на странице их не видно.</p>
       <div class="xr-tags">
-        <span class="chip caption-4 bad"><i class="ph ph-warning"></i>Невидимые объёмы</span>
-        <span class="chip caption-4 bad"><i class="ph ph-first-aid"></i>Чужой предмет</span>
-        <span class="chip caption-4 warn"><i class="ph ph-stack"></i>Редакции поверх друг друга</span>
+        <span class="chip caption-4 bad">Невидимые объёмы</span>
+        <span class="chip caption-4 bad">Чужой предмет</span>
+        <span class="chip caption-4 warn">Редакции поверх друг друга</span>
       </div>
       <p class="body-6 muted" style="margin-top:16px">Правило: основой решения служит только видимый текст. Всё остальное проверяется по первоисточнику или запрашивается у заказчика.</p>
     </div>
@@ -115,55 +107,46 @@
       <div class="grid g3" id="traps">
         <article class="card trap hidden-layer rv" data-c="layer">
           <span class="n caption-4 mono">01</span>
-          <div class="icon"><i class="ph ph-eye-slash"></i></div>
           <h3 class="title-1">Невидимая ведомость</h3>
           <p class="body-6 muted" style="margin-top:8px">Цифры объёмов есть только в текстовом слое. На странице их нет, и опираться на них нельзя.</p>
         </article>
         <article class="card trap hidden-layer rv" data-c="layer">
           <span class="n caption-4 mono">02</span>
-          <div class="icon"><i class="ph ph-first-aid"></i></div>
           <h3 class="title-1">Медицинские изделия</h3>
           <p class="body-6 muted" style="margin-top:8px">Задачи про «оборудование» и нацрежим для медизделий к ремонту дороги не относятся.</p>
         </article>
         <article class="card trap hidden-layer rv" data-c="layer">
           <span class="n caption-4 mono">03</span>
-          <div class="icon"><i class="ph ph-stack"></i></div>
           <h3 class="title-1">Наложенные редакции</h3>
           <p class="body-6 muted" style="margin-top:8px">Абзац о сроке существует в нескольких версиях. Действует видимая: 120 дней включают ПСД, поставку, работы и приёмку.</p>
         </article>
         <article class="card trap rv" data-c="time">
           <span class="n caption-4 mono">04</span>
-          <div class="icon"><i class="ph ph-calendar-x"></i></div>
           <h3 class="title-1">31 октября какого года</h3>
           <p class="body-6 muted" style="margin-top:8px">Год не указан, а 31.10.2026 уже прошло. Значит, сезон 2027 и контракт не позднее 03.07.2027.</p>
         </article>
         <article class="card trap rv" data-c="norm">
           <span class="n caption-4 mono">05</span>
-          <div class="icon"><i class="ph ph-flag"></i></div>
           <h3 class="title-1">Старый нацпроект</h3>
           <p class="body-6 muted" style="margin-top:8px">«Безопасные качественные дороги» завершены. С 2025 года это «Инфраструктура для жизни».</p>
         </article>
         <article class="card trap rv" data-c="norm">
           <span class="n caption-4 mono">06</span>
-          <div class="icon"><i class="ph ph-file-x"></i></div>
           <h3 class="title-1">Приказ № 37 утратил силу</h3>
           <p class="body-6 muted" style="margin-top:8px">Типовые условия контракта на ремонт дорог теперь в ПП РФ от 08.04.2023 № 572.</p>
         </article>
         <article class="card trap rv" data-c="price">
           <span class="n caption-4 mono">07</span>
-          <div class="icon"><i class="ph ph-scales"></i></div>
           <h3 class="title-1">КП нельзя усреднять</h3>
           <p class="body-6 muted" style="margin-top:8px">Ремонт, новое строительство и частичный ремонт. Литой, ЩМА и холодный асфальт. Одно КП выше лимита.</p>
         </article>
         <article class="card trap rv" data-c="norm">
           <span class="n caption-4 mono">08</span>
-          <div class="icon"><i class="ph ph-package"></i></div>
           <h3 class="title-1">«Под ключ» и «все дефекты»</h3>
           <p class="body-6 muted" style="margin-top:8px">Такая формулировка не определяет объём и не проверяется при приёмке (ст. 33 44-ФЗ).</p>
         </article>
         <article class="card trap rv" data-c="norm">
           <span class="n caption-4 mono">09</span>
-          <div class="icon"><i class="ph ph-ruler"></i></div>
           <h3 class="title-1">Выбоины ≠ колея</h3>
           <p class="body-6 muted" style="margin-top:8px">Глубина выбоин «больше 5 см» не заменяет глубину колеи, нужную для классификации работ по приказу № 402.</p>
         </article>
@@ -195,12 +178,12 @@
       </div>
       <div style="position:relative;margin-top:24px">
         <div class="face stack hide" id="ba-was">
-          <span class="chip caption-4 bad"><i class="ph ph-x"></i>Неизмеримо</span>
+          <span class="chip caption-4 bad">Неизмеримо</span>
           <p class="quote body-2">«Подрядчик выполняет ремонт под ключ и устраняет все скрытые дефекты»</p>
           <p class="body-6 muted">Скрытые дефекты не выявлены и не описаны. Объём неизвестен, цену проверить нельзя, приёмка превращается в спор.</p>
         </div>
         <div class="face stack" id="ba-now">
-          <span class="chip caption-4 ok"><i class="ph ph-check"></i>Измеримо</span>
+          <span class="chip caption-4 ok">Измеримо</span>
           <p class="quote body-2">«Работы на км 0+000 – км 3+200 в видах и объёмах по ведомости и смете. Дефекты вне ведомости фиксируются актом и устраняются в порядке контракта»</p>
           <p class="body-6 muted">Объём закрыт, требования измеримы, дополнительные работы идут по процедуре ст. 95 44-ФЗ.</p>
         </div>
@@ -317,13 +300,13 @@
             <label class="caption-1">Интенсивность<select class="num-in" id="tz-int"><option value="8">до 1 000 авт./сут</option><option value="7">1 000–2 500 авт./сут</option><option value="6">2 500–5 000 авт./сут</option></select></label>
           </div>
           <div id="tz-works" class="tz-works"></div>
-          <button class="btn btn-ghost button-sm" type="button" id="tz-from-nm" style="margin-top:12px"><i class="ph ph-arrow-down"></i>Взять из калькулятора НМЦК</button>
+          <button class="btn btn-ghost button-sm" type="button" id="tz-from-nm" style="margin-top:12px">Взять из калькулятора НМЦК</button>
         </div>
         <div class="tz-side">
           <div class="tz-actions">
-            <button class="btn btn-primary button-sm" type="button" id="tz-copy"><i class="ph ph-copy"></i>Скопировать</button>
-            <button class="btn btn-ghost button-sm" type="button" id="tz-print"><i class="ph ph-printer"></i>Печать</button>
-            <button class="btn btn-ghost button-sm" type="button" id="tz-doc"><i class="ph ph-file-doc"></i>Скачать .doc</button>
+            <button class="btn btn-primary button-sm" type="button" id="tz-copy">Скопировать</button>
+            <button class="btn btn-ghost button-sm" type="button" id="tz-print">Печать</button>
+            <button class="btn btn-ghost button-sm" type="button" id="tz-doc">Скачать .doc</button>
             <span class="caption-4 dim" id="tz-status" role="status"></span>
           </div>
           <div class="tz-out" id="tz-out" tabindex="0" aria-label="Текст технического задания"></div>
@@ -420,9 +403,9 @@
     </div>
 
     <div class="grid g3" style="margin-top:24px">
-      <div class="card rv"><div class="icon"><i class="ph ph-x-circle"></i></div><h3 class="title-2">Сопоставимые цены</h3><p class="body-6 muted" style="margin-top:8px">Не сейчас: КП несопоставимы. Резерв: запрос минимум у 5 подрядчиков по единой ведомости.</p></div>
-      <div class="card rv" style="border-color:var(--accent)"><div class="icon"><i class="ph ph-check-circle"></i></div><h3 class="title-2">Проектно-сметный метод</h3><p class="body-6 muted" style="margin-top:8px">Основной. Ч. 9.1 ст. 22 44-ФЗ допускает его для текущего ремонта сооружений. НМЦК = утверждённая смета.</p></div>
-      <div class="card rv"><div class="icon"><i class="ph ph-list-magnifying-glass"></i></div><h3 class="title-2">Что запросить</h3><p class="body-6 muted" style="margin-top:8px">Дефектная ведомость, ширина и категория, интенсивность, керны и геология, глубина колеи, ЛБО на 2027 год.</p></div>
+      <div class="card rv"><h3 class="title-2">Сопоставимые цены</h3><p class="body-6 muted" style="margin-top:8px">Не сейчас: КП несопоставимы. Резерв: запрос минимум у 5 подрядчиков по единой ведомости.</p></div>
+      <div class="card rv" style="border-color:var(--accent)"><h3 class="title-2">Проектно-сметный метод</h3><p class="body-6 muted" style="margin-top:8px">Основной. Ч. 9.1 ст. 22 44-ФЗ допускает его для текущего ремонта сооружений. НМЦК = утверждённая смета.</p></div>
+      <div class="card rv"><h3 class="title-2">Что запросить</h3><p class="body-6 muted" style="margin-top:8px">Дефектная ведомость, ширина и категория, интенсивность, керны и геология, глубина колеи, ЛБО на 2027 год.</p></div>
     </div>
 
     <div class="card flat nmck rv" id="nmck" style="margin-top:24px">
@@ -563,7 +546,7 @@
       <div class="g-row"><span class="lbl caption-1">Ремонтные работы</span><span class="g-bar key" style="grid-column:8 / span 4"></span></div>
       <div class="g-row"><span class="lbl caption-1">Приёмка в ЕИС, оплата</span><span class="g-bar" style="grid-column:12 / span 1"></span></div>
       <div class="deadline">
-        <span class="chip caption-1"><i class="ph ph-flag-checkered accent"></i>31.10.2027 − 120 дней = <b class="mono accent">03.07.2027</b></span>
+        <span class="chip caption-1">31.10.2027 − 120 дней = <b class="mono accent">03.07.2027</b></span>
         <span class="caption-2 muted">Крайняя дата заключения контракта на ремонт</span>
       </div>
     </div>
@@ -579,10 +562,10 @@
       <p class="body-3">Электронный аукцион по готовой смете. С 1 января 2027 года закупку до 30 млн ₽ можно провести только среди СМП.</p>
     </div>
     <div class="grid g4">
-      <div class="card rv"><div class="icon"><i class="ph ph-lock-key"></i></div><h3 class="title-2">Твёрдая цена</h3><p class="body-6 muted" style="margin-top:8px">На весь срок. Объём меняется не более чем на 10 % (п. 1.2 ч. 1 ст. 95, ред. 279-ФЗ).</p></div>
-      <div class="card rv"><div class="icon"><i class="ph ph-shield-check"></i></div><h3 class="title-2">Гарантия до 8 лет</h3><p class="body-6 muted" style="margin-top:8px">Срок зависит от интенсивности движения. Нижний слой 5 лет.</p></div>
-      <div class="card rv"><div class="icon"><i class="ph ph-clock"></i></div><h3 class="title-2">Оплата 7 дней</h3><p class="body-6 muted" style="margin-top:8px">Рабочих, с даты подписания электронного документа о приёмке (ч. 13.1 ст. 34).</p></div>
-      <div class="card rv"><div class="icon"><i class="ph ph-certificate"></i></div><h3 class="title-2">Опыт подрядчика</h3><p class="body-6 muted" style="margin-top:8px">Позиция 18 ПП № 2571: от 20 % НМЦК, если цена выше 5 млн ₽.</p></div>
+      <div class="card rv"><h3 class="title-2">Твёрдая цена</h3><p class="body-6 muted" style="margin-top:8px">На весь срок. Объём меняется не более чем на 10 % (п. 1.2 ч. 1 ст. 95, ред. 279-ФЗ).</p></div>
+      <div class="card rv"><h3 class="title-2">Гарантия до 8 лет</h3><p class="body-6 muted" style="margin-top:8px">Срок зависит от интенсивности движения. Нижний слой 5 лет.</p></div>
+      <div class="card rv"><h3 class="title-2">Оплата 7 дней</h3><p class="body-6 muted" style="margin-top:8px">Рабочих, с даты подписания электронного документа о приёмке (ч. 13.1 ст. 34).</p></div>
+      <div class="card rv"><h3 class="title-2">Опыт подрядчика</h3><p class="body-6 muted" style="margin-top:8px">Позиция 18 ПП № 2571: от 20 % НМЦК, если цена выше 5 млн ₽.</p></div>
     </div>
 
     <div class="grid g2" style="margin-top:24px">
@@ -679,14 +662,14 @@
       <p class="body-3">Самые частые ошибки при подготовке таких закупок. Переверните карточку, чтобы увидеть, как правильно.</p>
     </div>
     <div class="grid g4" id="flips">
-      <button class="flip rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="chip caption-4 bad" style="align-self:flex-start">Миф</span><span class="title-2">Лимит 18 млн ₽ и есть НМЦК</span><span class="hint caption-4"><i class="ph ph-arrows-clockwise"></i>Перевернуть</span></span><span class="b"><span class="chip caption-4 ok" style="align-self:flex-start">Норма</span><span class="body-5">НМЦК считается по утверждённой смете (ч. 9.1 ст. 22). Лимит только ограничивает её сверху.</span></span></span></button>
-      <button class="flip rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="chip caption-4 bad" style="align-self:flex-start">Миф</span><span class="title-2">Среднее трёх КП — это цена</span><span class="hint caption-4"><i class="ph ph-arrows-clockwise"></i>Перевернуть</span></span><span class="b"><span class="chip caption-4 ok" style="align-self:flex-start">Норма</span><span class="body-5">V = 44,5 % больше 33 %: совокупность неоднородна, метод сопоставимых цен неприменим.</span></span></span></button>
-      <button class="flip rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="chip caption-4 bad" style="align-self:flex-start">Миф</span><span class="title-2">Ремонт «под ключ» со всеми скрытыми дефектами</span><span class="hint caption-4"><i class="ph ph-arrows-clockwise"></i>Перевернуть</span></span><span class="b"><span class="chip caption-4 ok" style="align-self:flex-start">Норма</span><span class="body-5">Закрытый перечень работ по ведомости. Новые дефекты фиксируются актом и идут по ст. 95.</span></span></span></button>
-      <button class="flip rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="chip caption-4 bad" style="align-self:flex-start">Миф</span><span class="title-2">Асфальт по ГОСТ 9128-2013</span><span class="hint caption-4"><i class="ph ph-arrows-clockwise"></i>Перевернуть</span></span><span class="b"><span class="chip caption-4 ok" style="align-self:flex-start">Норма</span><span class="body-5">Стандарт не применяется с 01.06.2024. Действуют ГОСТ Р 58406.1 и 58406.2.</span></span></span></button>
-      <button class="flip rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="chip caption-4 bad" style="align-self:flex-start">Миф</span><span class="title-2">Типовые условия по приказу № 37</span><span class="hint caption-4"><i class="ph ph-arrows-clockwise"></i>Перевернуть</span></span><span class="b"><span class="chip caption-4 ok" style="align-self:flex-start">Норма</span><span class="body-5">Приказ утратил силу. Типовые условия контракта на ремонт дорог: ПП РФ № 572.</span></span></span></button>
-      <button class="flip rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="chip caption-4 bad" style="align-self:flex-start">Миф</span><span class="title-2">Аукцион обязателен по перечню 471-р</span><span class="hint caption-4"><i class="ph ph-arrows-clockwise"></i>Перевернуть</span></span><span class="b"><span class="chip caption-4 ok" style="align-self:flex-start">Норма</span><span class="body-5">Коды 41.2, 42, 43 исключены с 01.09.2020. Аукцион выбирается по ст. 49 как стандартная процедура.</span></span></span></button>
-      <button class="flip rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="chip caption-4 bad" style="align-self:flex-start">Миф</span><span class="title-2">Гарантии 4–5 лет достаточно</span><span class="hint caption-4"><i class="ph ph-arrows-clockwise"></i>Перевернуть</span></span><span class="b"><span class="chip caption-4 ok" style="align-self:flex-start">Норма</span><span class="body-5">До 8 лет на верхний слой при интенсивности менее 1000 авт./сут (ПП № 572).</span></span></span></button>
-      <button class="flip rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="chip caption-4 bad" style="align-self:flex-start">Миф</span><span class="title-2">Цены ЕИС можно брать из карточки контракта</span><span class="hint caption-4"><i class="ph ph-arrows-clockwise"></i>Перевернуть</span></span><span class="b"><span class="chip caption-4 ok" style="align-self:flex-start">Норма</span><span class="body-5">Площадь берётся из ведомости объёмов и сметы, иначе цена за м² ошибается в разы.</span></span></span></button>
+      <button class="flip rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="chip caption-4 bad" style="align-self:flex-start">Миф</span><span class="title-2">Лимит 18 млн ₽ и есть НМЦК</span><span class="hint caption-4">Перевернуть</span></span><span class="b"><span class="chip caption-4 ok" style="align-self:flex-start">Норма</span><span class="body-5">НМЦК считается по утверждённой смете (ч. 9.1 ст. 22). Лимит только ограничивает её сверху.</span></span></span></button>
+      <button class="flip rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="chip caption-4 bad" style="align-self:flex-start">Миф</span><span class="title-2">Среднее трёх КП — это цена</span><span class="hint caption-4">Перевернуть</span></span><span class="b"><span class="chip caption-4 ok" style="align-self:flex-start">Норма</span><span class="body-5">V = 44,5 % больше 33 %: совокупность неоднородна, метод сопоставимых цен неприменим.</span></span></span></button>
+      <button class="flip rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="chip caption-4 bad" style="align-self:flex-start">Миф</span><span class="title-2">Ремонт «под ключ» со всеми скрытыми дефектами</span><span class="hint caption-4">Перевернуть</span></span><span class="b"><span class="chip caption-4 ok" style="align-self:flex-start">Норма</span><span class="body-5">Закрытый перечень работ по ведомости. Новые дефекты фиксируются актом и идут по ст. 95.</span></span></span></button>
+      <button class="flip rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="chip caption-4 bad" style="align-self:flex-start">Миф</span><span class="title-2">Асфальт по ГОСТ 9128-2013</span><span class="hint caption-4">Перевернуть</span></span><span class="b"><span class="chip caption-4 ok" style="align-self:flex-start">Норма</span><span class="body-5">Стандарт не применяется с 01.06.2024. Действуют ГОСТ Р 58406.1 и 58406.2.</span></span></span></button>
+      <button class="flip rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="chip caption-4 bad" style="align-self:flex-start">Миф</span><span class="title-2">Типовые условия по приказу № 37</span><span class="hint caption-4">Перевернуть</span></span><span class="b"><span class="chip caption-4 ok" style="align-self:flex-start">Норма</span><span class="body-5">Приказ утратил силу. Типовые условия контракта на ремонт дорог: ПП РФ № 572.</span></span></span></button>
+      <button class="flip rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="chip caption-4 bad" style="align-self:flex-start">Миф</span><span class="title-2">Аукцион обязателен по перечню 471-р</span><span class="hint caption-4">Перевернуть</span></span><span class="b"><span class="chip caption-4 ok" style="align-self:flex-start">Норма</span><span class="body-5">Коды 41.2, 42, 43 исключены с 01.09.2020. Аукцион выбирается по ст. 49 как стандартная процедура.</span></span></span></button>
+      <button class="flip rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="chip caption-4 bad" style="align-self:flex-start">Миф</span><span class="title-2">Гарантии 4–5 лет достаточно</span><span class="hint caption-4">Перевернуть</span></span><span class="b"><span class="chip caption-4 ok" style="align-self:flex-start">Норма</span><span class="body-5">До 8 лет на верхний слой при интенсивности менее 1000 авт./сут (ПП № 572).</span></span></span></button>
+      <button class="flip rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="chip caption-4 bad" style="align-self:flex-start">Миф</span><span class="title-2">Цены ЕИС можно брать из карточки контракта</span><span class="hint caption-4">Перевернуть</span></span><span class="b"><span class="chip caption-4 ok" style="align-self:flex-start">Норма</span><span class="body-5">Площадь берётся из ведомости объёмов и сметы, иначе цена за м² ошибается в разы.</span></span></span></button>
     </div>
   </div>
 </section>
@@ -700,12 +683,12 @@
       <p class="body-3">Ответы опираются на нормы и данные, а не на мнение.</p>
     </div>
     <div class="acc rv">
-      <details><summary class="title-3">Почему НМЦК не рассчитана числом <i class="ph ph-plus"></i></summary><div class="ans body-6">Расчёт по несопоставимым КП нарушал бы ст. 22 44-ФЗ. Корректно определить метод (сметный) и порядок расчёта, а по ЕИС показать порядок цен и проверить лимит.</div></details>
-      <details><summary class="title-3">Два контракта — это дробление? <i class="ph ph-plus"></i></summary><div class="ans body-6">Нет. Обследование и ремонт различаются по предмету и времени выполнения, обе закупки конкурентные. Дробление означает деление однородной работы ради ухода от процедур.</div></details>
-      <details><summary class="title-3">Уложится ли ремонт в 120 дней <i class="ph ph-plus"></i></summary><div class="ans body-6">Да, если обследование вынесено до торгов. 120 дней остаются на ремонт и приёмку, контракт до 03.07.2027, укладка летом.</div></details>
-      <details><summary class="title-3">Почему не литой асфальт, как в КП <i class="ph ph-plus"></i></summary><div class="ans body-6">Технологию выбирает проект по результатам обследования. Ограничивать рынок одной технологией без обоснования нельзя (ст. 33 44-ФЗ, ч. 3 ст. 17 135-ФЗ).</div></details>
-      <details><summary class="title-3">Цены по ЕИС слишком разные <i class="ph ph-plus"></i></summary><div class="ans body-6">При площадях из ведомостей разброс 23,9 %, данные однородны. Но объекты различаются составом работ, поэтому они служат для оценки лимита, а не как НМЦК.</div></details>
-      <details><summary class="title-3">Какую гарантию ставить в контракт <i class="ph ph-plus"></i></summary><div class="ans body-6">Приложение № 1 к ПП № 572: до 8 лет на верхний слой при интенсивности меньше 1000 автомобилей в сутки, 7 лет до 2500, 6 лет до 5000.</div></details>
+      <details><summary class="title-3">Почему НМЦК не рассчитана числом </summary><div class="ans body-6">Расчёт по несопоставимым КП нарушал бы ст. 22 44-ФЗ. Корректно определить метод (сметный) и порядок расчёта, а по ЕИС показать порядок цен и проверить лимит.</div></details>
+      <details><summary class="title-3">Два контракта — это дробление? </summary><div class="ans body-6">Нет. Обследование и ремонт различаются по предмету и времени выполнения, обе закупки конкурентные. Дробление означает деление однородной работы ради ухода от процедур.</div></details>
+      <details><summary class="title-3">Уложится ли ремонт в 120 дней </summary><div class="ans body-6">Да, если обследование вынесено до торгов. 120 дней остаются на ремонт и приёмку, контракт до 03.07.2027, укладка летом.</div></details>
+      <details><summary class="title-3">Почему не литой асфальт, как в КП </summary><div class="ans body-6">Технологию выбирает проект по результатам обследования. Ограничивать рынок одной технологией без обоснования нельзя (ст. 33 44-ФЗ, ч. 3 ст. 17 135-ФЗ).</div></details>
+      <details><summary class="title-3">Цены по ЕИС слишком разные </summary><div class="ans body-6">При площадях из ведомостей разброс 23,9 %, данные однородны. Но объекты различаются составом работ, поэтому они служат для оценки лимита, а не как НМЦК.</div></details>
+      <details><summary class="title-3">Какую гарантию ставить в контракт </summary><div class="ans body-6">Приложение № 1 к ПП № 572: до 8 лет на верхний слой при интенсивности меньше 1000 автомобилей в сутки, 7 лет до 2500, 6 лет до 5000.</div></details>
     </div>
   </div>
 </section>
@@ -724,7 +707,7 @@
         <div><div class="title-2 mono" id="pc">0 / 12</div><div class="caption-4 dim" id="pmsg">Начните с первого пункта</div></div>
       </div>
       <div id="checks" class="body-6"></div>
-      <button class="btn btn-ghost button-sm" type="button" id="reset" style="margin-top:16px"><i class="ph ph-arrow-counter-clockwise"></i>Сбросить отметки</button>
+      <button class="btn btn-ghost button-sm" type="button" id="reset" style="margin-top:16px">Сбросить отметки</button>
     </div>
   </div>
 </section>
@@ -735,8 +718,8 @@
     <h2 class="heading-2">Сначала данные, потом цена</h2>
     <p class="body-3 muted" style="margin-top:16px">Полные расчёты коэффициента вариации, аналогов ЕИС, сценариев бюджета и крайней даты контракта собраны в таблице.</p>
     <div class="ctas">
-      <a class="btn btn-primary btn-lg button-md" href="assets/raschety-nmck.xlsx" download><i class="ph ph-download-simple"></i>Скачать расчёты (xlsx)</a>
-      <a class="btn btn-ghost btn-lg button-md" href="#top"><i class="ph ph-arrow-up"></i>К началу</a>
+      <a class="btn btn-primary btn-lg button-md" href="assets/raschety-nmck.xlsx" download>Скачать расчёты (xlsx)</a>
+      <a class="btn btn-ghost btn-lg button-md" href="#top">К началу</a>
     </div>
   </div></div>
 </section>
@@ -746,7 +729,7 @@
 <footer>
   <div class="wrap foot">
     <div>
-      <a class="brand title-4" href="#top"><span class="brand-mark"><i class="ph ph-road-horizon"></i></span>Ремонт дороги</a>
+      <a class="brand title-4" href="#top">Ремонт дороги</a>
       <p class="caption-2 muted" style="margin-top:12px;max-width:420px">Аналитический материал о подготовке закупки текущего ремонта автомобильной дороги по 44-ФЗ. Не является официальной позицией заказчика.</p>
     </div>
     <ul class="caption-1">
@@ -760,10 +743,9 @@
 </footer>
 
 <!-- AI assistant -->
-<button class="ai-fab" type="button" id="ai-fab" aria-haspopup="dialog" aria-controls="ai-panel" aria-expanded="false"><i class="ph ph-sparkle"></i><span class="button-sm">Спросить ассистента</span></button>
+<button class="ai-fab" type="button" id="ai-fab" aria-haspopup="dialog" aria-controls="ai-panel" aria-expanded="false"><span class="button-sm">Задать вопрос</span></button>
 <div class="ai-panel" id="ai-panel" role="dialog" aria-modal="false" aria-labelledby="ai-title" hidden>
   <header class="ai-head">
-    <div class="ai-avatar"><i class="ph ph-sparkle"></i></div>
     <div style="flex:1;min-width:0"><div class="title-4" id="ai-title">Ассистент по закупке</div><div class="caption-5 dim">Подскажет по 44-ФЗ, расчётам и сайту</div></div>
     <button class="ai-icon" type="button" id="ai-clear" aria-label="Начать заново" title="Начать заново"><i class="ph ph-arrow-counter-clockwise"></i></button>
     <button class="ai-icon" type="button" id="ai-close" aria-label="Закрыть ассистента"><i class="ph ph-x"></i></button>
@@ -776,7 +758,7 @@
   </form>
 </div>
 
-<script src="assets/app.js?v=ai3" defer></script>
-<script src="assets/assistant.js?v=ai3" defer></script>
+<script src="assets/app.js?v=ai4" defer></script>
+<script src="assets/assistant.js?v=ai4" defer></script>
 </body>
 </html>
