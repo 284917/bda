@@ -681,3 +681,7 @@ th { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 500;
   .ai-fab span { display: inline; }
 }
 .reveal-tag .w.on.hl { color: var(--text); }
+
+.ai-fab { padding: 0 var(--s-200) 0 6px; gap: var(--s-75); }
+.ai-fab i { width: 32px; height: 32px; border-radius: var(--r-md); background: var(--accent-ink); color: var(--accent); font-size: 18px; display: grid; place-items: center; }
+@media (max-width: 720px) { .ai-fab { padding: 0 var(--s-150, 12px) 0 4px; } .ai-fab i { width: 30px; height: 30px; font-size: 16px; } }
