@@ -648,3 +648,5 @@ input[type=range]:disabled { cursor: not-allowed; }
   .ai-log { scroll-behavior: auto; }
 }
 @media print { .ai-fab, .ai-panel { display: none !important; } }
+.xr-center { max-width: 760px; margin: 0 auto; text-align: center; }
+.xr-center .xr-tags { justify-content: center; }

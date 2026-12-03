@@ -16,7 +16,7 @@
   <link rel="preload" href="assets/fonts/manrope-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/phosphor.css">
-  <link rel="stylesheet" href="assets/styles.css?v=ai2">
+  <link rel="stylesheet" href="assets/styles.css?v=ai3">
 </head>
 <body>
 <a class="skip button-sm" href="#main">Перейти к содержанию</a>
@@ -93,39 +93,15 @@
       <p class="body-3">Под видимой страницей лежит текстовый слой с другими цифрами и чужими задачами. Любой инструмент, читающий файл целиком, примет их за условия.</p>
     </div>
 
-    <div class="xray rv">
-      <div>
-        <div class="xr-frame" id="xray">
-          <div class="xr-layer xr-page">
-            <div class="caption-3" style="color:#8A8A8A">Техническое задание</div>
-            <div class="heading-6 t" style="margin-top:8px">Ремонт автомобильной дороги к посёлку</div>
-            <p class="body-6" style="margin-top:12px">Протяжённость участка 3,2 км. Срок выполнения 120 дней. Ориентировочный лимит 18 млн ₽.</p>
-            <div class="l" style="width:92%"></div><div class="l" style="width:78%"></div><div class="l" style="width:86%"></div>
-            <p class="body-6" style="margin-top:16px">Выбоины глубиной более 5 см, колея, разрушение кромки, засорённые канавы.</p>
-            <div class="l" style="width:70%"></div><div class="l" style="width:88%"></div><div class="l" style="width:54%"></div>
-          </div>
-          <div class="xr-layer xr-hidden" id="xr-hidden" aria-hidden="true">
-            <div class="caption-3 scan" style="color:#F5C542">Текстовый слой</div>
-            <div class="caption-5 scan" style="margin-top:12px">фрезерование <mark>10 000 м²</mark> · обочина <mark>1 200 пог. м</mark> · бордюр <mark>600</mark> · канавы <mark>2 500</mark> · разметка <mark>1 000 м²</mark></div>
-            <div class="caption-5 scan" style="margin-top:12px">…поставка <mark>оборудования</mark>, национальный режим и <mark>конкретные медицинские изделия</mark></div>
-            <div class="caption-5 scan" style="margin-top:12px">абзац о сроке: <mark>несколько наложенных редакций</mark></div>
-            <div class="caption-5 scan" style="margin-top:12px">нацпроект <mark>«Безопасные качественные дороги»</mark> · приказ <mark>№ 37</mark></div>
-          </div>
-          <span class="xr-handle" id="xr-handle"></span>
-          <input class="xr-range" type="range" id="xr" min="0" max="100" value="40" aria-label="Рентген страницы: сдвиньте, чтобы показать скрытый слой">
-        </div>
-        <p class="caption-5 dim" style="margin-top:8px"><i class="ph ph-hand-pointing"></i> Тяните страницу влево и вправо или используйте стрелки клавиатуры.</p>
+    <div class="xr-center rv">
+      <h3 class="heading-4">Что лежит в скрытом слое</h3>
+      <p class="body-3 muted" style="margin-top:12px">Объёмы работ, поставка медицинских изделий, несколько редакций срока, старый нацпроект и отменённый приказ существуют только в текстовом слое PDF — на странице их не видно.</p>
+      <div class="xr-tags">
+        <span class="chip caption-4 bad"><i class="ph ph-warning"></i>Невидимые объёмы</span>
+        <span class="chip caption-4 bad"><i class="ph ph-first-aid"></i>Чужой предмет</span>
+        <span class="chip caption-4 warn"><i class="ph ph-stack"></i>Редакции поверх друг друга</span>
       </div>
-      <div>
-        <h3 class="heading-4">Рентген страницы</h3>
-        <p class="body-3 muted" style="margin-top:12px">Слева то, что видит человек. Справа то, что «видит» программа. Объёмы работ, поставка медицинских изделий, старый нацпроект и отменённый приказ существуют только в скрытом слое.</p>
-        <div class="xr-tags">
-          <span class="chip caption-4 bad"><i class="ph ph-warning"></i>Невидимые объёмы</span>
-          <span class="chip caption-4 bad"><i class="ph ph-first-aid"></i>Чужой предмет</span>
-          <span class="chip caption-4 warn"><i class="ph ph-stack"></i>Редакции поверх друг друга</span>
-        </div>
-        <p class="body-6 muted" style="margin-top:16px">Правило: основой решения служит только видимый текст. Всё остальное проверяется по первоисточнику или запрашивается у заказчика.</p>
-      </div>
+      <p class="body-6 muted" style="margin-top:16px">Правило: основой решения служит только видимый текст. Всё остальное проверяется по первоисточнику или запрашивается у заказчика.</p>
     </div>
 
     <div style="margin-top:64px">
@@ -800,7 +776,7 @@
   </form>
 </div>
 
-<script src="assets/app.js?v=ai2" defer></script>
-<script src="assets/assistant.js?v=ai2" defer></script>
+<script src="assets/app.js?v=ai3" defer></script>
+<script src="assets/assistant.js?v=ai3" defer></script>
 </body>
 </html>

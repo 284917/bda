@@ -108,14 +108,6 @@
   const fill = r => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
   $$('input[type=range]').forEach(r => { fill(r); on(r, 'input', () => fill(r)); });
 
-  /* ---------- X-ray ---------- */
-  const xr = $('#xr');
-  const xrSet = () => {
-    const v = +xr.value;
-    $('#xr-hidden').style.clipPath = `inset(0 0 0 ${v}%)`;
-    $('#xr-handle').style.left = v + '%';
-  };
-  on(xr, 'input', xrSet); xrSet();
 
   /* ---------- Trap filters ---------- */
   const fbtns = $$('[data-f]');
