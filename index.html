@@ -16,7 +16,7 @@
   <link rel="preload" href="assets/fonts/manrope-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/phosphor.css">
-  <link rel="stylesheet" href="assets/styles.css?v=2c06011">
+  <link rel="stylesheet" href="assets/styles.css?v=ai1">
 </head>
 <body>
 <a class="skip button-sm" href="#main">Перейти к содержанию</a>
@@ -783,6 +783,25 @@
   <div class="wrap caption-5 dim" style="margin-top:32px">© 2026. Данные ЕИС на 01.12.2026.</div>
 </footer>
 
-<script src="assets/app.js?v=2c06011" defer></script>
+<!-- AI assistant -->
+<button class="ai-fab" type="button" id="ai-fab" aria-haspopup="dialog" aria-controls="ai-panel" aria-expanded="false"><i class="ph ph-sparkle"></i><span class="button-sm">Спросить ассистента</span></button>
+<div class="ai-panel" id="ai-panel" role="dialog" aria-modal="false" aria-labelledby="ai-title" hidden>
+  <header class="ai-head">
+    <div class="ai-avatar"><i class="ph ph-sparkle"></i></div>
+    <div style="flex:1;min-width:0"><div class="title-4" id="ai-title">Ассистент по закупке</div><div class="caption-5 dim">Подскажет по 44-ФЗ, расчётам и сайту</div></div>
+    <button class="ai-icon" type="button" id="ai-clear" aria-label="Начать заново" title="Начать заново"><i class="ph ph-arrow-counter-clockwise"></i></button>
+    <button class="ai-icon" type="button" id="ai-close" aria-label="Закрыть ассистента"><i class="ph ph-x"></i></button>
+  </header>
+  <div class="ai-log" id="ai-log" aria-live="polite"></div>
+  <div class="ai-chips" id="ai-chips"></div>
+  <form class="ai-form" id="ai-form" autocomplete="off">
+    <textarea id="ai-input" class="body-6" rows="1" maxlength="2000" placeholder="Задайте вопрос…" aria-label="Ваш вопрос"></textarea>
+    <button class="ai-send" type="submit" id="ai-send" aria-label="Отправить"><i class="ph ph-paper-plane-right"></i></button>
+  </form>
+  <p class="ai-note caption-5 dim">Ответы генерирует ИИ и могут содержать ошибки. Вопросы обрабатывает сервис DeepSeek — не вводите персональные данные.</p>
+</div>
+
+<script src="assets/app.js?v=ai1" defer></script>
+<script src="assets/assistant.js?v=ai1" defer></script>
 </body>
 </html>
