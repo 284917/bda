@@ -631,7 +631,7 @@ input[type=range]:disabled { cursor: not-allowed; }
 .ai-chips:empty { display: none; }
 .ai-chips button { text-align: left; border: 1px solid var(--bg-5); background: var(--bg-3); color: var(--text-2); border-radius: var(--r-lg); padding: var(--s-50) var(--s-100); font: 500 13px/18px 'Manrope', sans-serif; cursor: pointer; transition: background-color 300ms var(--ease), color 300ms var(--ease); }
 .ai-chips button:hover { background: var(--bg-4); color: var(--text); }
-.ai-form { display: flex; gap: var(--s-75); align-items: flex-end; padding: var(--s-100) var(--s-200) var(--s-75); border-top: 1px solid var(--line); }
+.ai-form { display: flex; gap: var(--s-75); align-items: flex-end; padding: var(--s-100) var(--s-200) var(--s-200); border-top: 1px solid var(--line); }
 .ai-form textarea { flex: 1; resize: none; max-height: 140px; min-height: 44px; padding: var(--s-100) var(--s-200); border-radius: var(--r-lg); border: 1px solid var(--bg-5); background: var(--bg-1); color: var(--text); font-family: 'Manrope', sans-serif; font-size: 14px; line-height: 22px; }
 .ai-form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .ai-send { width: 44px; height: 44px; flex: none; border: 0; border-radius: var(--r-lg); background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: 20px; cursor: pointer; transition: transform 300ms var(--ease), opacity 300ms var(--ease); }
