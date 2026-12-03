@@ -326,6 +326,34 @@
       </table>
     </div>
     <p class="caption-5 dim rv" style="margin-top:12px">Допуски по ГОСТ Р 59120-2021 (п. 8.2.5, 8.8.3, 9.5). Укладка горячих смесей: весной и летом от +5 °C, осенью от +10 °C (ГОСТ Р 58831-2020).</p>
+
+    <div class="card tzb rv" id="tz" style="margin-top:24px">
+      <div class="title-2">Конструктор технического задания</div>
+      <p class="caption-2 muted" style="margin-top:8px;max-width:820px">Отметьте работы и проверьте объёмы — справа соберётся измеримое ТЗ с допусками по ГОСТ. Его можно скопировать, распечатать или скачать для Word.</p>
+      <div class="tz-grid" style="margin-top:24px">
+        <div class="tz-ctrl">
+          <div class="tz-fields">
+            <label class="caption-1">Начало участка, км<input class="num-in" type="number" id="tz-a" min="0" max="10" step="0.1" value="0"></label>
+            <label class="caption-1">Конец участка, км<input class="num-in" type="number" id="tz-b" min="0.1" max="10" step="0.1" value="3.2"></label>
+            <label class="caption-1">Ширина, м<input class="num-in" type="number" id="tz-w" min="3" max="12" step="0.5" value="6"></label>
+            <label class="caption-1">Срок, дней<input class="num-in" type="number" id="tz-days" min="10" max="365" step="1" value="120"></label>
+            <label class="caption-1">Не позднее<input class="num-in" type="date" id="tz-end" value="2027-10-31"></label>
+            <label class="caption-1">Интенсивность<select class="num-in" id="tz-int"><option value="8">до 1 000 авт./сут</option><option value="7">1 000–2 500 авт./сут</option><option value="6">2 500–5 000 авт./сут</option></select></label>
+          </div>
+          <div id="tz-works" class="tz-works"></div>
+          <button class="btn btn-ghost button-sm" type="button" id="tz-from-nm" style="margin-top:12px"><i class="ph ph-arrow-down"></i>Взять из калькулятора НМЦК</button>
+        </div>
+        <div class="tz-side">
+          <div class="tz-actions">
+            <button class="btn btn-primary button-sm" type="button" id="tz-copy"><i class="ph ph-copy"></i>Скопировать</button>
+            <button class="btn btn-ghost button-sm" type="button" id="tz-print"><i class="ph ph-printer"></i>Печать</button>
+            <button class="btn btn-ghost button-sm" type="button" id="tz-doc"><i class="ph ph-file-doc"></i>Скачать .doc</button>
+            <span class="caption-4 dim" id="tz-status" role="status"></span>
+          </div>
+          <div class="tz-out" id="tz-out" tabindex="0" aria-label="Текст технического задания"></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -420,6 +448,59 @@
       <div class="card rv" style="border-color:var(--accent)"><div class="icon"><i class="ph ph-check-circle"></i></div><h3 class="title-2">Проектно-сметный метод</h3><p class="body-6 muted" style="margin-top:8px">Основной. Ч. 9.1 ст. 22 44-ФЗ допускает его для текущего ремонта сооружений. НМЦК = утверждённая смета.</p></div>
       <div class="card rv"><div class="icon"><i class="ph ph-list-magnifying-glass"></i></div><h3 class="title-2">Что запросить</h3><p class="body-6 muted" style="margin-top:8px">Дефектная ведомость, ширина и категория, интенсивность, керны и геология, глубина колеи, ЛБО на 2027 год.</p></div>
     </div>
+
+    <div class="card flat nmck rv" id="nmck" style="margin-top:24px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap">
+        <div class="title-2">Как считать правильно: НМЦК сметным методом</div>
+        <button class="link-btn caption-1" type="button" id="nm-reset">Сбросить</button>
+      </div>
+      <p class="caption-2 muted" style="margin-top:8px;max-width:820px">Объёмы считаются от длины и ширины участка, их можно поправить вручную. Расценки условные, для примера: в настоящем расчёте их берут из утверждённой сметы.</p>
+      <div class="grid g2" style="margin-top:24px;gap:24px">
+        <div class="slider-row"><label for="nm-l" class="caption-1">Длина ремонта</label><span class="title-3 mono" id="nm-lv">0,85 км</span><input type="range" id="nm-l" min="0.1" max="3.2" step="0.05" value="0.85"></div>
+        <div class="slider-row"><label for="nm-w" class="caption-1">Ширина покрытия</label><span class="title-3 mono" id="nm-wv">6,0 м</span><input type="range" id="nm-w" min="4" max="8" step="0.5" value="6"></div>
+      </div>
+      <div class="tbl-wrap" style="margin-top:8px">
+        <table class="body-6 nm-table">
+          <thead><tr><th>Вид работ</th><th>Ед.</th><th style="width:150px">Объём</th><th style="width:170px">Расценка, ₽ без НДС</th><th style="text-align:right">Стоимость</th></tr></thead>
+          <tbody id="nm-rows"></tbody>
+          <tfoot>
+            <tr><td colspan="4" class="body-5">Прямые затраты</td><td class="mono nm-r" id="nm-direct">—</td></tr>
+            <tr><td colspan="3" class="body-5">Резерв на непредвиденные работы</td><td><input class="num-in" type="number" id="nm-res" min="0" max="10" step="0.5" value="2" aria-label="Резерв на непредвиденные работы, %"></td><td class="mono nm-r" id="nm-resv">—</td></tr>
+            <tr><td colspan="4" class="body-5">Итого без НДС</td><td class="mono nm-r" id="nm-net">—</td></tr>
+            <tr><td colspan="4" class="body-5">НДС 22 %</td><td class="mono nm-r" id="nm-vat">—</td></tr>
+            <tr class="nm-total"><td colspan="4" class="title-3">НМЦК</td><td class="title-3 mono nm-r" id="nm-total">—</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="grid g2" style="margin-top:24px;gap:24px;align-items:start">
+        <div>
+          <div class="caption-4 dim">НМЦК против лимита 18 млн ₽</div>
+          <div class="big-num" id="nm-big">—</div>
+          <div class="meter" style="height:12px" aria-hidden="true"><b id="nm-bar"></b><span class="thr" id="nm-thr"></span></div>
+          <div style="display:flex;justify-content:space-between" class="caption-5 dim mono"><span>0</span><span id="nm-scale">25 млн</span></div>
+          <div class="verdict-big body-4" id="nm-verdict" role="status"></div>
+          <div class="caption-4 dim" style="margin-top:24px">Структура затрат</div>
+          <svg viewBox="0 0 1000 48" preserveAspectRatio="none" style="width:100%;height:40px;margin-top:8px;border-radius:8px" aria-hidden="true" id="nm-struct"></svg>
+          <div class="legend caption-4 muted" id="nm-legend"></div>
+        </div>
+        <div>
+          <div class="stat-row">
+            <div class="stat"><span class="caption-4 dim">Цена за м²</span><span class="v title-2" id="nm-m2">—</span></div>
+            <div class="stat"><span class="caption-4 dim">Запас до лимита</span><span class="v title-2" id="nm-gap">—</span></div>
+            <div class="stat"><span class="caption-4 dim">В лимит войдёт</span><span class="v title-2" id="nm-max">—</span></div>
+          </div>
+          <div class="slider-row" style="margin-top:24px"><label for="nm-d" class="caption-1">Ожидаемое снижение на торгах</label><span class="title-3 mono" id="nm-dv">5 %</span><input type="range" id="nm-d" min="0" max="40" step="1" value="5"></div>
+          <table class="body-6 nm-sec">
+            <tr><td>Цена контракта</td><td class="mono nm-r" id="nm-price">—</td></tr>
+            <tr><td>Обеспечение заявки, 1 % НМЦК</td><td class="mono nm-r" id="nm-bid">—</td></tr>
+            <tr><td>Обеспечение исполнения, 10 % цены</td><td class="mono nm-r" id="nm-perf">—</td></tr>
+            <tr><td>Гарантийные обязательства, 10 % НМЦК</td><td class="mono nm-r" id="nm-war">—</td></tr>
+            <tr><td>Опыт участника, 20 % НМЦК (ПП № 2571)</td><td class="mono nm-r" id="nm-exp">—</td></tr>
+          </table>
+          <div class="verdict-big body-4" id="nm-dump" role="status"></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -438,6 +519,26 @@
         <ul class="body-6"><li>Измеримое ТЗ по дефектной ведомости</li><li>НМЦК по смете</li><li>Честная конкуренция дорожников</li><li>Приёмка по утверждённым объёмам</li></ul></div>
       <div class="card opt rv"><span class="chip caption-4 warn" style="align-self:flex-start">По возможности</span><h3 class="title-1">В. Плюс стройконтроль</h3>
         <ul class="body-6"><li>Независимая проверка объёмов</li><li>Меньше споров при приёмке</li><li>Нужны отдельные средства</li></ul></div>
+    </div>
+
+    <div class="card flat rv" id="variants" style="margin-top:24px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap">
+        <div class="title-2">Какой вариант выбрать: двигайте важность критериев</div>
+        <button class="link-btn caption-1" type="button" id="var-reset">Сбросить</button>
+      </div>
+      <p class="caption-2 muted" style="margin-top:8px">Баллы вариантов от 1 до 5 — экспертная оценка. Веса нормируются до 100 %.</p>
+      <div class="var-grid" style="margin-top:24px">
+        <div class="tbl-wrap">
+          <table class="body-6 var-table">
+            <thead><tr><th>Критерий</th><th style="width:180px">Важность</th><th style="width:64px;text-align:right">Вес</th><th class="vc">А</th><th class="vc">Б</th><th class="vc">В</th></tr></thead>
+            <tbody id="var-rows"></tbody>
+          </table>
+        </div>
+        <div>
+          <div id="var-bars" class="var-bars"></div>
+          <div class="verdict-big ok body-4" id="var-win" role="status"></div>
+        </div>
+      </div>
     </div>
 
     <div class="card planner rv" style="margin-top:24px">
@@ -551,6 +652,29 @@
         <button class="st" type="button" data-s="4"><span class="k caption-4 mono">5</span><div class="title-4">Больше 10 %</div></button>
       </div>
       <div class="st-detail card flat" id="st-detail" aria-live="polite"></div>
+    </div>
+
+    <div class="card flat rv" id="peni" style="margin-top:24px">
+      <div class="title-2">Цена просрочки: пени и штраф по ПП № 1042</div>
+      <p class="caption-2 muted" style="margin-top:8px">Пеня = 1/300 ключевой ставки × (цена − исполненное) × дни. Штраф за неисполнение зависит от цены контракта.</p>
+      <div class="grid g2" style="margin-top:24px;gap:24px;align-items:start">
+        <div>
+          <div class="slider-row"><label for="pn-p" class="caption-1">Цена контракта</label><span class="title-3 mono" id="pn-pv">17,9 млн ₽</span><input type="range" id="pn-p" min="1" max="60" step="0.1" value="17.9"></div>
+          <div class="slider-row"><label for="pn-e" class="caption-1">Исполнено на дату просрочки</label><span class="title-3 mono" id="pn-ev">60 %</span><input type="range" id="pn-e" min="0" max="95" step="5" value="60"></div>
+          <div class="slider-row"><label for="pn-d" class="caption-1">Дней просрочки</label><span class="title-3 mono" id="pn-dv">30 дн.</span><input type="range" id="pn-d" min="0" max="120" step="1" value="30"></div>
+          <label class="caption-1 pn-rate">Ключевая ставка, %<input class="num-in" type="number" id="pn-r" min="1" max="40" step="0.25" value="14"></label>
+        </div>
+        <div>
+          <div class="stat-row">
+            <div class="stat"><span class="caption-4 dim">Пеня в день</span><span class="v title-2" id="pn-day">—</span></div>
+            <div class="stat"><span class="caption-4 dim">Пени за срок</span><span class="v title-2" id="pn-sum">—</span></div>
+            <div class="stat"><span class="caption-4 dim" id="pn-fl">Штраф</span><span class="v title-2" id="pn-fine">—</span></div>
+          </div>
+          <svg viewBox="0 0 600 220" style="width:100%;margin-top:16px" id="pn-chart" role="img" aria-label="График пеней и штрафа"></svg>
+          <div class="legend caption-4 muted"><span><i style="background:var(--bad)"></i>Пени накопительно</span><span><i style="background:var(--text-3)"></i>Штраф</span><span><i style="background:var(--accent)"></i>Выбранный срок</span></div>
+          <div class="verdict-big warn body-4" id="pn-verdict" role="status"></div>
+        </div>
+      </div>
     </div>
 
     <div class="tbl-wrap rv" style="margin-top:24px">
